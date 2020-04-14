@@ -1,5 +1,3 @@
-# Webinar mode
-
 ## About
 Webinar plugin for Openfire is a customised version of Jitsi-Meet in Openfire Meetings for Webinars.
 
