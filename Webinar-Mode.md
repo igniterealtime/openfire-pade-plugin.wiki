@@ -8,3 +8,7 @@ That same bandwidth capacity with different a configuration for a webinar can pr
 ## How to use
 Presenter should use URL https://your_openfire_meetings_server:7443/ofmeet/your_rooom
 Attendee should use URL https://your_openfire_meetings_server:7443/ofmeet/your_room#config.webinar=true
+
+You can also enable Webinar mode from Openfire Meetings admin web console and use instead
+Presenter should use URL https://your_openfire_meetings_server:7443/ofmeet/your_rooom#config.webinar=false
+Attendee should use URL https://your_openfire_meetings_server:7443/ofmeet/your_room
