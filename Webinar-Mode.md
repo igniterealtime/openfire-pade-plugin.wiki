@@ -6,9 +6,23 @@ By Default, Openfire Meetings uses Jitsi Meet and Jitsi Videobridge in a N x N-1
 That same bandwidth capacity with different a configuration for a webinar can produce a single recieve-only stream and over 1000 send-only streams for attendees. If you add 3 more speakers, you still get a healthy 4 x 3 send-recieve for the panelists and still over 1000 streams for attendees.
 
 ## How to use
-Presenter should use URL https://your_openfire_meetings_server:7443/ofmeet/your_rooom
-Attendee should use URL https://your_openfire_meetings_server:7443/ofmeet/your_room#config.webinar=true
+Presenter should use URL 
+```
+https://your_openfire_meetings_server:7443/ofmeet/your_rooom
+```
+Attendee should use URL 
+```
+https://your_openfire_meetings_server:7443/ofmeet/your_room#config.webinar=true
+```
 
-You can also enable Webinar mode from Openfire Meetings admin web console and use instead
-Presenter should use URL https://your_openfire_meetings_server:7443/ofmeet/your_rooom#config.webinar=false
-Attendee should use URL https://your_openfire_meetings_server:7443/ofmeet/your_room
+**You can also enable Webinar mode from Openfire Meetings admin web console.**
+***
+
+Presenter should use URL 
+```
+https://your_openfire_meetings_server:7443/ofmeet/your_rooom#config.webinar=false
+```
+Attendee should use URL 
+```
+https://your_openfire_meetings_server:7443/ofmeet/your_room
+```
