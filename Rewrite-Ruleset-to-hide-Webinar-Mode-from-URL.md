@@ -1,5 +1,5 @@
 ## About
-This should give you a hint howto hide the special page anchor `#config.webinar=true` used to start the client in Webinar Mode from the URL used to invite users to an event.
+This should give you a hint howto hide the special page anchor `#config.webinar=true` used to start the client in Webinar Mode from the URL used to invite users to an event as an attendee.
 
 The following is a snippet from a virtual host configuration used for the the vhost `meet.example.com`. This is used as the public domain to present the service. The Openfire server with the OpenMeet plugin is running at the domain `xmpp.example.com`; the OpenMeet plugin's context path is configured to use `/` (!)
 
