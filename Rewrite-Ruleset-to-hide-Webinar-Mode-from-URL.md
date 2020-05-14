@@ -38,8 +38,8 @@ SSLProxyEngine		on
 #<<< OpenMeeting client
 #
 
-RewriteRule		^/room$	/room/	[R]
-RewriteRule		^/hall$	/hall/	[R]
+RewriteRule		^/room$	/room/	[QDS,R]
+RewriteRule		^/hall$	/hall/	[QSD,R]
 
 
 # 20200326/gj	< https://www.serverlab.ca/tutorials/linux/web-servers-linux/how-to-reverse-proxy-websockets-with-apache-2-4/
