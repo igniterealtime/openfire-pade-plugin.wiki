@@ -1,5 +1,0 @@
-This feature uses web push notification to send a meeting URL notification directly to any user who has taken part in a previous meeting and had given permissions to receive web browser push notifications. Web push notifications allows the user to receive the notification pop-up anytime from their web browser.
-
-If this option is enabled, then each user has a new contacts icon on their toolbar. To to use it to invite contacts to the active current meeting, click the icon to open a dialog box. The dialog box displays all participants to previous meetings who have given permissions to receive web push notifications as contacts. Click on a contact to toggle between being selected (green tick) and un-selected (face icon).
-
-After selecting all invited contacts, click on the invite button to send out the web push notifications. If the web push fails, then the contact icon changes to a red cross otherwise it will remain a green tick. Click on Reset to de-select all contacts and click on close to close the dialog window.
