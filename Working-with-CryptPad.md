@@ -6,4 +6,4 @@
 
 4. Use the quit button to terminate the current active shared application and use the close button the close the modal dialog box.
 
-5. With the modal dialog box closed, use the jitsi-meet title view off/on to toggle between seeing the shared application and the participants.
+5. With the modal dialog box closed, use the jitsi-meet tile view off/on to toggle between seeing the shared application and the participants.
