@@ -1,3 +1,5 @@
+Openfire may use more than one authentication provider at a time. One may use LDAP as the primary provider and the Database as a secondary.
+
 To chain-in the `hybrid{Auth,User}Provider`-class, one have to 
 * link its 1st destination to the `LdapAuthProvider`-class
 * link its 2nd destination to the `Default{Auth,User}Provider`-class (that will use the database)
