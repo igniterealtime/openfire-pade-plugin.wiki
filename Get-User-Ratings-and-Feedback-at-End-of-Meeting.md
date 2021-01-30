@@ -22,7 +22,7 @@ The feedback is stored as an Audit Log entry. At the event colum you'll find it 
 ```
 pade feedback A/V-rating: 3/4
 ```
-If there is a textual feedback, the lenght of this message is appended. You may read the user message by using "show details".
+or a `-`, if unrated. If there is a textual feedback, the length of this message is appended. You may read the user message by using "show details".
 
 The comment is also written into the application log at INFO level as a JSON-formatted string:
 ```
