@@ -8,12 +8,13 @@ This becomes a new Feature in release V1.3.1
 The Feedback feature may be customized at the Admin GUI at Pàdé|Jitsi|User Interface|Feedback Page Configuration. They you may
 * enable or disable the the feedback form on leaving a meeting
 * customize the description message, the placeholder text for the comment textarea, the label of the submit button and the following success and error messages. You may use HTML to format the messages.
+You may check you customizing by directly invoke the feedback form via an URL similar to `https://example.com/pade/static/close3.html`
 
 ## Evaluation
 The user ratings are received by OpenFire. The data set consist of
 * the `timestamp` of the rating event
 * the `displayName` of the sending participant
-* the `callStatsUserName` used by the JVB as an unique anonymous identifier for logging the participants meeting session.
+* the `callStatsUserName` used by the JVB as an unique anonymous identifier for logging the participants meeting session. This is the ID used for the last, i.e. just ended session.
 * if entered, the `comment`
 * if rated, the given number of stars for `audio` and `video`
 
