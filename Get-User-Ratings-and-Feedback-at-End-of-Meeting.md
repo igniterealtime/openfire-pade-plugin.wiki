@@ -1,8 +1,8 @@
 # The Feedback Formular - Allow to Users to give Ratings for your Service
 
-This becomes a new Feature in release V1.3.1
-* _replacement for Jitsi upstream commerical callstats_
-* _form appears at gracefull shutdown of meeting_
+This becomes a new Feature in release V1.3.1. It' an drop-in-replacement of the commercial CallStats service used by the upstrem Jitsi Meeting. 
+
+For the user point of view, it consists of a feedback form that will appear at a gracefull shutdown of a meeting via the hook button. The form will please the user to rate the quality of audio and video using two well-known five-stars selection bars. In addition, there's a text area to allow to leave comments.
 
 ## Configuration
 The Feedback feature may be customized at the Admin GUI at Pàdé|Jitsi|User Interface|Feedback Page Configuration. They you may
