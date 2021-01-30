@@ -1,6 +1,6 @@
 # The Feedback Formular - Allow to Users to give Ratings for your Service
 
-This is a new Feature in release V1.3.1
+This becomes a new Feature in release V1.3.1
 * _replacement for Jitsi upstream commerical callstats_
 * _form appears at gracefull shutdown of meeting_
 
