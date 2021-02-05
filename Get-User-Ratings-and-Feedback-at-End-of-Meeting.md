@@ -31,7 +31,8 @@ The comment is also written into the application log at INFO level as a JSON-for
 If there's no comment or audio/video was unrated, the corresponding tags are left out.
 
 Here some sketch how to evaluate:
-```#!/bin/bash
+```
+#!/bin/bash
 #
 # 20210205/gj
 
