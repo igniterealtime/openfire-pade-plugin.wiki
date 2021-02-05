@@ -31,8 +31,7 @@ The comment is also written into the application log at INFO level as a JSON-for
 If there's no comment or audio/video was unrated, the corresponding tags are left out.
 
 Here some sketch how to evaluate:
-```
-#!/bin/bash
+```#!/bin/bash
 #
 # 20210205/gj
 
@@ -51,7 +50,7 @@ if [ $# -eq 0 ]; then
 fi 
 
 
-declare -i CNT_AUDIO SUM_AUDIO CNT_VIDEO SUM_VIDEO CNT_COMMENT
+declare -i CNT_AUDIO=0 SUM_AUDIO=0 CNT_VIDEO=0 SUM_VIDEO=0 CNT_COMMENT=0
 while read LINE; do
   # 20210205-104517.319 INFO [Jetty-QTP-BOSH-235213] [o.j.o.p.o.FeedbackServlet] {"callStatsUserName":"Earnestine-8my","displayName":"Schmidt, Tobias","comment":"","audio":"5","video":"5"}
 
@@ -67,8 +66,8 @@ while read LINE; do
 
 done < <(bzgrep -h "FeedbackServlet" $@)
 
-AVG_AUDIO="-"; [ "$CNT_AUDIO" -gt 0 ] && AVG_AUDIO=$((SUM_AUDIO*100/CNT_AUDIO))
-AVG_VIDEO="-"; [ "$CNT_VIDEO" -gt 0 ] && AVG_VIDEO=$((SUM_VIDEO*100/CNT_VIDEO))
+AVG_AUDIO="---"; [ "$CNT_AUDIO" -gt 0 ] && AVG_AUDIO=$((SUM_AUDIO*100/CNT_AUDIO))
+AVG_VIDEO="---"; [ "$CNT_VIDEO" -gt 0 ] && AVG_VIDEO=$((SUM_VIDEO*100/CNT_VIDEO))
 printf "audio   : %5s -> %s\n" "$CNT_AUDIO" "${AVG_AUDIO:0:-2}.${AVG_AUDIO: -2:2}"
 printf "video   : %5s -> %s\n" "$CNT_VIDEO" "${AVG_VIDEO:0:-2}.${AVG_VIDEO: -2:2}"
 printf "comments: %5s\n" "$CNT_COMMENT"
