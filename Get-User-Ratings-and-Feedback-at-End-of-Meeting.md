@@ -29,3 +29,46 @@ The comment is also written into the application log at INFO level as a JSON-for
 20210124-144343.843 INFO [Jetty-QTP-BOSH-313] [o.j.o.p.o.FeedbackServlet] {"callStatsUserName":"Wilfrid-qiY","displayName":"jaekel","comment":"OK","audio":"4","video":"2"}
 ```
 If there's no comment or audio/video was unrated, the corresponding tags are left out.
+
+Here some sketch how to evaluate:
+```
+#!/bin/bash
+#
+# 20210205/gj
+
+if [ $# -eq 0 ]; then
+  cat >&2 <<-EOT
+        syntax : $0 logfile...
+        purpose: evaluate pade user feedback entries from openfire log
+
+        The feedback aspects logged by the FeedbackServlet are counted and displayed together with the average value.
+        Below, all feedback is listed.
+
+        Note: The logfile may be already bzipped.
+        EOT
+  exit 1
+fi 
+
+
+declare -i CNT_AUDIO SUM_AUDIO CNT_VIDEO SUM_VIDEO CNT_COMMENT
+while read LINE; do
+  # 20210205-104517.319 INFO [Jetty-QTP-BOSH-235213] [o.j.o.p.o.FeedbackServlet] {"callStatsUserName":"Earnestine-8my","displayName":"Schmidt, Tobias","comment":"","audio":"5","video":"5"}
+
+  CALL_STATS_USERNAME=""; REGEX='"callStatsUserName":"([^"]*)"'; [[ "$LINE" =~ $REGEX ]] && CALL_STATS_USERNAME="${BASH_REMATCH[1]}"
+  DISPLAY_NAME=""; REGEX='"displayName":"([^"]*)"'; [[ "$LINE" =~ $REGEX ]] && DISPLAY_NAME="${BASH_REMATCH[1]}"
+  AUDIO="-"; REGEX='"audio":"([^"]*)"'; [[ "$LINE" =~ $REGEX ]] && AUDIO="${BASH_REMATCH[1]}" && : $((CNT_AUDIO++, SUM_AUDIO+=AUDIO))
+  VIDEO="-"; REGEX='"video":"([^"]*)"'; [[ "$LINE" =~ $REGEX ]] && VIDEO="${BASH_REMATCH[1]}" && : $((CNT_VIDEO++, SUM_VIDEO+=VIDEO))
+  COMMENT=""; REGEX='"comment":"([^"]+)"'; [[ "$LINE" =~ $REGEX ]] && COMMENT="${BASH_REMATCH[1]}" && : $((CNT_COMMENT++))
+
+  printf -v LINE "%1s %1s %-15s %-31s %s\n"  "$AUDIO" "$VIDEO" "$CALL_STATS_USERNAME" "$DISPLAY_NAME" "$COMMENT"
+  FEEDBACK+="$LINE"
+
+done < <(bzgrep "FeedbackServlet" $@)
+
+AVG_AUDIO="-"; [ "$CNT_AUDIO" -gt 0 ] && AVG_AUDIO=$((SUM_AUDIO*100/CNT_AUDIO))
+AVG_VIDEO="-"; [ "$CNT_VIDEO" -gt 0 ] && AVG_VIDEO=$((SUM_VIDEO*100/CNT_VIDEO))
+printf "audio   : %5d -> %s\n" "$CNT_AUDIO" "${AVG_AUDIO:0:-2}.${AVG_AUDIO: -2:2}"
+printf "video   : %5d -> %s\n" "$CNT_VIDEO" "${AVG_VIDEO:0:-2}.${AVG_VIDEO: -2:2}"
+printf "comments: %5d\n" "$CNT_COMMENT"
+printf "feedback:\n%s\n" "$FEEDBACK"
+```
