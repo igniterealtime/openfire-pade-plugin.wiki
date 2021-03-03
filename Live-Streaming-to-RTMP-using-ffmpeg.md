@@ -24,7 +24,10 @@ First, you have to be a moderator in order to live stream. Click on the "record 
 
 Go to the Chrome Tab and select the tab where pade Meetings is running
 
-<img src=https://user-images.githubusercontent.com/110731/109881832-d401c800-7c70-11eb-9555-0be74a2d326b.png />
+<img src=https://user-images.githubusercontent.com/110731/109881832-d401c800-7c70-11eb-9555-0be74a2d326b.png width=50% />
 
 Make sure you check the share audio unless you don't want audio and click on Share to start streaming
 
+<img src=https://user-images.githubusercontent.com/110731/109882906-7e2e1f80-7c72-11eb-9495-cb560debb325.png width=50% />
+
+If you are streaming to you-tube, then your stream should show up in You Tube Studio like this
