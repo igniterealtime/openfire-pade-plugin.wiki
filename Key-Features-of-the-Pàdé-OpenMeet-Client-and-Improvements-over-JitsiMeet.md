@@ -4,7 +4,7 @@ The OpenMeet Webclient of the Pàdé plugin is based on the well known JitsiMeet
 
 OpenMeet provide all vanilla features of JitsiMeet, but adds a lot of optional features on top:
 
-![Features](https://user-images.githubusercontent.com/19855721/116774219-63eaa500-aa5b-11eb-8a40-d46d55c5caae.mp4)
+[Feature Tour Video](https://github.com/igniterealtime/openfire-pade-plugin/issues/324)
 
 ### Welcome Page
 * In addition to the recent meetings, there is a configurable, "clickable" live list of ongoing meetings. This may contain
