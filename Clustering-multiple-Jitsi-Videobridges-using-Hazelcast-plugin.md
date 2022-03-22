@@ -6,12 +6,12 @@ If any the Openfire server cluster nodes does not have a public static IP addres
 
 This is required because the settings in the UI will be stored in the database which is shared by all nodes. Each node needs to store its own settings locally in the openfire.xml file on the node server.
 
-Configure **network.interface** with the local/private IP address of the server node
-Configure **network.interface_public** with the public IP address of the server node
+Configure **ofmeet.local_address** with the local/private IP address of the server node
+Configure **ofmeet.public_address** with the public IP address of the server node
 
 ```
-    <network>
-        <interface>192.168.1.250</interface>
-        <interface_public>98.103.56.250</interface_public>
-    </network>
+  <ofmeet> 
+    <local_address>192.168.1.251</local_address>  
+    <public_address>192.168.1.251</public_address> 
+  </ofmeet>  
 ```
