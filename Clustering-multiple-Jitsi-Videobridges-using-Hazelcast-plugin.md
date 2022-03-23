@@ -12,6 +12,6 @@ Configure **ofmeet.public_address** with the public IP address of the server nod
 ```
   <ofmeet> 
     <local_address>192.168.1.251</local_address>  
-    <public_address>192.168.1.251</public_address> 
+    <public_address>93.184.216.34</public_address> 
   </ofmeet>  
 ```
