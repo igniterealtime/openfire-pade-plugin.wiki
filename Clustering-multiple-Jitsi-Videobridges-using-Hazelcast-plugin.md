@@ -10,6 +10,8 @@ This is required because the settings in the UI will be stored in the database w
 - Configure **ofmeet.public_address** with the public IP address of the server node.
 - Configure **octo_id** with an identifier of the node instance, used for the purpose of generating conference IDs unique across the cluster.
 
+By defining the octo-id the username of the jvb changes in the settings section. In our case we have integrated openfire with ldap so pade is looking to authenticate with a user that has a username of jvb+the octo id which does not exist on the domain. So for node1 pade tries to authenticate jvb1 and for node2 pade tries to authenticate with jvb2. I have created these new users in the domain now and I will post back with my findings. This change in the account name happens automatically once you define the octo-id and is visible from the settings section.
+
 ```
   <ofmeet> 
     <local_address>192.168.1.251</local_address>  
