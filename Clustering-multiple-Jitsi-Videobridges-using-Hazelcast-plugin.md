@@ -1,3 +1,5 @@
+![image](https://user-images.githubusercontent.com/110731/161019489-c03bcce1-f35b-454f-ba76-b249388d6632.png)
+
 ## Background
 https://github.com/igniterealtime/openfire-pade-plugin/discussions/206#discussioncomment-1843253
 
@@ -27,3 +29,4 @@ If you are creating a cluster of nodes on the same server with different IP addr
     <octo_id>1</octo_id> 
   </ofmeet>   
 ```
+
