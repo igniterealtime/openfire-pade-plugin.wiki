@@ -83,7 +83,7 @@ In terms of how you advertise the service to your clients a possible topology is
 You advertise a url of lets say pade.domain.com which will resolve to your primary proxy which will also work as a load balancer for all nodes. Then you set up a seperate proxy for each node assuming that you use and do not want to expose your server to udp port 10000 as discussed on the single node section above.
 For the primary proxy and load balancer you could use a configuration like below if you are using nginx.
 
-``upstream Pade_7443{`
+`upstream Pade_7443{`
 	`ip_hash;`
 	`server 192.168.1.1:7443;`
 	`server 192.168.1.2:7443;`
