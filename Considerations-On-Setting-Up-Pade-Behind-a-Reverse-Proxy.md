@@ -6,8 +6,7 @@ If you do not want to expose any udp ports in your environment you will also nee
 Please note that this setting may have an adverse impact on the quality of the video calls. This may be more noticable during screen shares that may default to very low resolution.
 To set up the Reverse proxy you will need to understand the urls that the service is advertising to clients. In your proxy configuration you will also need to account for the connection upgrade that is required for the CoLiBri websocket. Your proxy solution should also support the forwarding of udp packets. An open source proxy server that seems to work well with pade is Nginx. Nginx supports proxying of udp streams. To enable udp streams on the server you will need however, to install the relevant module if it does not come default with your installation.
 Assuming a scenario where you want to present this service to your users on the url pade.domain.com the below configuration should work well for tcp traffic:
-`
-upstream Pade_7443{
+`upstream Pade_7443{
 	server 192.168.1.1:7443;
 }
 
@@ -33,8 +32,7 @@ server {
 	location / {
 		proxy_pass https://Pade_7443/ofmeet/;
 	}
-}
-`
+}`
 The above settings assume that your openfire server has an ip of 192.168.1.1 and is accessible to the reverse proxy on that ip.
 As can be seen from the configuration we are instructing the proxy to perform the following translations:
 * requests going to "pade.domain.com/colibri-ws/" will be upgraded to websockets and be forwarded to "https:/192.168.1.1:7443/colibri-ws/" 
@@ -42,15 +40,13 @@ As can be seen from the configuration we are instructing the proxy to perform th
 * requests going to "pade.domain.com/http-bind/" will be forwarded to "https:/192.168.1.1:7443/http-bind/" this is required for BOSH.
 * requests at "pade.domain.com" will be forwarded to "https:/192.168.1.1:7443/ofmeet".
 If you also want to proxy UDP traffic you can use something like this in your stream configuration of the service:
-`
-upstream PadeConferencing{
+`upstream PadeConferencing{
 	server 192.168.1.1:10000;
 }
 
 server {
 	listen 10000 udp;
 	proxy_pass PadeConferencing;
-}
-`
+}`
  If you do not want to use UDP traffic you may skip the streams configuration.
 # Clustered Pade
