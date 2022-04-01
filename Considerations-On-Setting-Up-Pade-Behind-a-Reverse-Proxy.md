@@ -83,37 +83,37 @@ In terms of how you advertise the service to your clients a possible topology is
 You advertise a url of lets say pade.domain.com which will resolve to your primary proxy which will also work as a load balancer for all nodes. Then you set up a seperate proxy for each node assuming that you use and do not want to expose your server to udp port 10000 as discussed on the single node section above.
 For the primary proxy and load balancer you could use a configuration like below if you are using nginx.
 
-`upstream Pade_7443{
-	ip_hash;
-	server 192.168.1.1:7443;
-	server 192.168.1.2:7443;
-	server 192.168.1.3:7443;
-	server 192.168.1.4:7443;
-	server 192.168.1.5:7443;
-}
+``upstream Pade_7443{`
+	`ip_hash;`
+	`server 192.168.1.1:7443;`
+	`server 192.168.1.2:7443;`
+	`server 192.168.1.3:7443;`
+	`server 192.168.1.4:7443;`
+	`server 192.168.1.5:7443;`
+`}`
 
-server {
-	listen 443 ssl;
-	server_name pade.domain.com;
-	proxy_set_header Host $host;
-	proxy_set_header X-Real-IP $remote_addr;
-	proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-	proxy_ssl_verify off;
-	location /colibri-ws/ {
-		proxy_http_version 1.1;
-		proxy_set_header Upgrade $http_upgrade;
-		proxy_set_header Connection "Upgrade";
-		proxy_pass https://Pade_7443/colibri-ws/;
-	}
-	location /ws/ {
-		proxy_pass https://Pade_7443/ws/;
-	}
-	location /http-bind/ {
-		proxy_pass https://Pade_7443/http-bind/;
-	}
-	location / {
-		proxy_pass https://Pade_7443/ofmeet/;
-	}
-}`
+`server {`
+	`listen 443 ssl;`
+	`server_name pade.domain.com;`
+	`proxy_set_header Host $host;`
+	`proxy_set_header X-Real-IP $remote_addr;`
+	`proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`
+	`proxy_ssl_verify off;`
+	`location /colibri-ws/ {`
+		`proxy_http_version 1.1;`
+		`proxy_set_header Upgrade $http_upgrade;`
+		`proxy_set_header Connection "Upgrade";`
+		`proxy_pass https://Pade_7443/colibri-ws/;`
+	`}`
+	`location /ws/ {`
+		`proxy_pass https://Pade_7443/ws/;`
+	`}`
+	`location /http-bind/ {`
+		`proxy_pass https://Pade_7443/http-bind/;`
+	`}`
+	`location / {`
+		`proxy_pass https://Pade_7443/ofmeet/;`
+	`}`
+`}``
 
 You may modify your load balancing algorithm according to your needs. For each node you will also need to set up its respective proxy for the udp port as is demonstrated above. Each of your openfire nodes will need to advertised a resolvable FQDN like pade_01.domain.com, pade_02.domain.com etc. You could either create cname records for these domains to point to your load balancer or map these hosts to the advertised public ip of each node. Keep in mind that the Video Bridge advertises just an ip for udp traffic 10000 not a host.
