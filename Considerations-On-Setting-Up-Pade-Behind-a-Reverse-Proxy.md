@@ -20,40 +20,41 @@ Users navigate to the url that you have advertised as offering access to the pad
 The service will also present the public ip address of the Jitsi Video Bridge instance to the browser. This will need to be a routable address like 1.1.1.1 which will need to be reachable to your clients. The port that the browser gets instructed to is udp 10000. In your openfire pade settings you might need to define this public ip in the "IP Address Mapping" section within the network settings. On this section you might need to define a Local Address which will be the local address of your openfire instance i.e. 192.168.1.1 and a Public Address which will be the routable ip address of your proxy that listens on port udp 10000 in our case 1.1.1.1 This may not be required for a single node setup since Pade will pick up these settings automatically.
 
 Assuming a scenario where you want to present this service to your users on the url pade.domain.com the below configuration should work well for tcp traffic:
-`upstream Pade_7443{`
-      `server 192.168.1.1:7443;`
-`}`
+```
+upstream Pade_7443{
+      server 192.168.1.1:7443;
+}
 
-`server {`
-	`listen 443 ssl;`
-	`server_name pade.domain.com;`
-	`proxy_set_header Host $host;`
-	`proxy_set_header X-Real-IP $remote_addr;`
-	`proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`
-	`proxy_ssl_verify off;`
-	`location /colibri-ws/ {`
-		`proxy_http_version 1.1;`
-		`proxy_set_header Upgrade $http_upgrade;`
-		`proxy_set_header Connection "Upgrade";`
-		`proxy_pass https://Pade_7443/colibri-ws/;`
-	`}`
-	`location /ws/ {`
-		`proxy_http_version 1.1;`
-		`proxy_set_header Upgrade $http_upgrade;`
-		`proxy_set_header Connection "Upgrade";`
-		`proxy_pass https://Pade_7443/ws/;`
-	`}`
-        `location /pade/ {`
-		`proxy_pass https://Pade_7443/pade/;`
-	`}`
-	`location /http-bind/ {`
-		`proxy_pass https://Pade_7443/http-bind/;`
-	`}`
-	`location / {`
-		`proxy_pass https://Pade_7443/ofmeet/;`
-	`}`
-`}`
-
+server {
+        listen 443 ssl;
+        server_name pade.domain.com;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_ssl_verify off;
+        location /colibri-ws/ {
+                proxy_http_version 1.1;
+                proxy_set_header Upgrade $http_upgrade;
+                proxy_set_header Connection "Upgrade";
+                proxy_pass https://Pade_7443/colibri-ws/;
+        }
+        location /ws/ {
+                proxy_http_version 1.1;
+                proxy_set_header Upgrade $http_upgrade;
+                proxy_set_header Connection "Upgrade";
+                proxy_pass https://Pade_7443/ws/;
+        }
+        location /pade/ {
+                proxy_pass https://Pade_7443/pade/;
+        }
+        location /http-bind/ {
+                proxy_pass https://Pade_7443/http-bind/;
+        }
+        location / {
+                proxy_pass https://Pade_7443/ofmeet/;
+        }
+}
+```
 The above settings assume that your openfire server has a local ip of 192.168.1.1 and is accessible to the reverse proxy on that ip.
 
 As can be seen from the configuration we are instructing the proxy to perform the following translations:
@@ -64,14 +65,16 @@ As can be seen from the configuration we are instructing the proxy to perform th
 * requests at "pade.domain.com" will be forwarded to "https:/192.168.1.1:7443/ofmeet".
 
 If you also want to proxy UDP traffic you can use something like this in your stream configuration of the service:
-`upstream PadeConferencing{`
-	`server 192.168.1.1:10000;`
-`}`
+```
+upstream PadeConferencing{
+	server 192.168.1.1:10000;
+}
 
-`server {`
-	`listen 10000 udp;`
-	`proxy_pass PadeConferencing;`
-`}`
+server {
+	listen 10000 udp;
+	proxy_pass PadeConferencing;
+}
+```
 If you do not want to use UDP traffic you may skip the streams configuration.
 # Clustered Pade
 For a clustered configuration a few settings will need to be defined on the openfire server that would identify core parameters of your environemnt to the openfire service. More specifically:
@@ -90,43 +93,45 @@ In terms of how you advertise the service to your clients a possible topology is
 You advertise a url of lets say pade.domain.com which will resolve to your primary proxy which will also work as a load balancer for all nodes. Then you set up a seperate proxy for each node assuming that you use and do not want to expose your server to udp port 10000 as discussed on the single node section above.
 For the primary proxy and load balancer you could use a configuration like below if you are using nginx.
 
-`upstream Pade_7443{`
-	`ip_hash;`
-	`server 192.168.1.1:7443;`
-	`server 192.168.1.2:7443;`
-	`server 192.168.1.3:7443;`
-	`server 192.168.1.4:7443;`
-	`server 192.168.1.5:7443;`
-`}`
+```
+upstream Pade_7443{
+        ip_hash;
+        server 192.168.1.1:7443;
+        server 192.168.1.2:7443;
+        server 192.168.1.3:7443;
+        server 192.168.1.4:7443;
+        server 192.168.1.5:7443;
+}
 
-`server {`
-	`listen 443 ssl;`
-	`server_name pade.domain.com;`
-	`proxy_set_header Host $host;`
-	`proxy_set_header X-Real-IP $remote_addr;`
-	`proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`
-	`proxy_ssl_verify off;`
-	`location /colibri-ws/ {`
-		`proxy_http_version 1.1;`
-		`proxy_set_header Upgrade $http_upgrade;`
-		`proxy_set_header Connection "Upgrade";`
-		`proxy_pass https://Pade_7443/colibri-ws/;`
-	`}`
-	`location /ws/ {`
-		`proxy_http_version 1.1;`
-		`proxy_set_header Upgrade $http_upgrade;`
-		`proxy_set_header Connection "Upgrade";`
-		`proxy_pass https://Pade_7443/ws/;`
-	`}`
-        `location /pade/ {`
-		`proxy_pass https://Pade_7443/pade/;`
-	`}`
-	`location /http-bind/ {`
-		`proxy_pass https://Pade_7443/http-bind/;`
-	`}`
-	`location / {`
-		`proxy_pass https://Pade_7443/ofmeet/;`
-	`}`
-`}``
+server {
+        listen 443 ssl;
+        server_name pade.domain.com;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_ssl_verify off;
+        location /colibri-ws/ {
+                proxy_http_version 1.1;
+                proxy_set_header Upgrade $http_upgrade;
+                proxy_set_header Connection "Upgrade";
+                proxy_pass https://Pade_7443/colibri-ws/;
+        }
+        location /ws/ {
+                proxy_http_version 1.1;
+                proxy_set_header Upgrade $http_upgrade;
+                proxy_set_header Connection "Upgrade";
+                proxy_pass https://Pade_7443/ws/;
+        }
+        location /pade/ {
+                proxy_pass https://Pade_7443/pade/;
+        }
+        location /http-bind/ {
+                proxy_pass https://Pade_7443/http-bind/;
+        }
+        location / {
+                proxy_pass https://Pade_7443/ofmeet/;
+        }
+}
+```
 
 You may modify your load balancing algorithm according to your needs. For each node you will also need to set up its respective proxy for the udp port as is demonstrated above. Each of your openfire nodes will need to advertise a resolvable FQDN like pade_01.domain.com, pade_02.domain.com etc. You could either create cname records for these domains to point to your load balancer or map these hosts to the advertised public ip of each node. Keep in mind that the Video Bridge advertises just an ip for udp traffic 10000 not a host.
